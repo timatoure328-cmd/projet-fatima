@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Palette inspirée du bleu et des tons chauds du logo de l'UADB. */
+:root {
+	--ink: #26374c;
+	--muted: #77869a;
+	--line: #e2e8f0;
+	--canvas: #f5f7fa;
+	--blue: #4c80ba;
+	--blue-deep: #244f7d;
+	--blue-pale: #eaf1f9;
+	--rust: #9a5b3b;
+	--rust-pale: #f5ece6;
+	--shadow: 0 12px 35px rgba(36, 68, 105, .05);
+}
+
+/* Réglages de base pour que les tailles restent prévisibles dans toute la page. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px 'DM Sans', sans-serif; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Barre latérale : marque, navigation entre les tables et état de la base. */
+.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; width: 248px; flex-direction: column; padding: 28px 18px 20px; border-right: 1px solid var(--line); background: #fff; }
+.brand { display: flex; align-items: center; padding: 0 3px; }
+.brand-logo { display: block; width: 100%; max-width: 205px; height: auto; object-fit: contain; }
+.nav-caption { margin: 52px 10px 14px; color: #9aa7a5; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
+.main-nav { display: grid; gap: 6px; }
+.nav-link { display: flex; height: 45px; align-items: center; gap: 12px; padding: 0 11px; border-radius: 7px; color: #627276; font-size: 13px; font-weight: 600; }
+.nav-link:hover, .nav-link.active { background: var(--blue-pale); color: var(--blue-deep); }
+.nav-icon { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #dce5ef; border-radius: 7px; background: #fff; color: var(--blue-deep); font-size: 9px; font-weight: 700; }
+.nav-count { margin-left: auto; color: #84918f; font-size: 11px; }
+.sidebar-note { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 13px 10px 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #53a77b; box-shadow: 0 0 0 3px #e6f3ea; }
+
+/* Zone principale, fil d'Ariane et titre de la page active. */
+.main-content { min-height: 100vh; margin-left: 248px; padding: 0 42px; }
+.topbar { display: flex; min-height: 68px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.breadcrumb { color: #879492; font-size: 12px; }
+.breadcrumb span { padding: 0 7px; color: #bec8c5; }
+.profile { display: flex; align-items: center; gap: 9px; color: #59686a; font-size: 12px; font-weight: 600; }
+.profile-avatar { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; background: var(--rust-pale); color: var(--rust); }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 34px 0 23px; animation: rise .45s ease both; }
+.eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 5px; font: 800 29px Manrope, sans-serif; }
+.subtitle { margin: 0; color: var(--muted); font-size: 12px; }
+
+/* Boutons réutilisés dans la navigation et les formulaires. */
+.button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 0; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.button-primary { background: var(--blue-deep); color: #fff; }
+.button-primary:hover { background: #193f68; }
+.button-primary > span { color: #e9b88f; font-size: 17px; }
+.button-quiet { border: 1px solid var(--line); background: #fff; color: #637171; }
+
+/* Messages de confirmation ou d'erreur affichés après une action. */
+.notice { margin: 0 0 16px; padding: 12px 15px; border: 1px solid; border-radius: 6px; font-size: 12px; line-height: 1.5; }
+.notice.success { border-color: #c7e7d2; background: #eff9f2; color: #276542; }
+.notice.error { border-color: #f0d1ca; background: #fff5f2; color: #8a382f; }
+
+/* Tuiles de résumé : nombre d'étudiants, de filières et de niveaux. */
+.metrics { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 13px; margin-bottom: 19px; animation: rise .45s .07s ease both; }
+.metric { position: relative; min-height: 105px; overflow: hidden; padding: 17px 19px; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: var(--shadow); }
+.metric-main { border-color: var(--blue-deep); background: var(--blue-deep); color: #fff; }
+.metric-green { background: var(--blue-pale); }
+.metric-yellow { background: var(--rust-pale); }
+.metric-label { display: block; color: #8c9a97; font-size: 9px; font-weight: 700; letter-spacing: .9px; }
+.metric-main .metric-label { color: #b8d5c8; }
+.metric strong { display: block; margin-top: 6px; font: 800 27px/1 Manrope, sans-serif; }
+.metric-foot { display: block; margin-top: 6px; color: #8c9a97; font-size: 10px; }
+.metric-main .metric-foot { color: #c0d9cd; }
+.metric-decoration { position: absolute; right: 16px; bottom: -17px; color: rgba(233, 184, 143, .18); font: 800 87px Manrope, sans-serif; }
+
+/* La grille place la liste et le formulaire côte à côte sur grand écran. */
+.content-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 15px; animation: rise .45s .14s ease both; }
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: var(--shadow); }
+.panel-heading { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.panel-heading h2 { margin: 0 0 4px; font: 800 14px Manrope, sans-serif; }
+.panel-heading p { margin: 0; color: var(--muted); font-size: 10px; }
+.table-tag, .form-step { padding: 6px 8px; border-radius: 4px; background: var(--blue-pale); color: var(--blue-deep); font-size: 8px; font-weight: 700; letter-spacing: .7px; }
+
+/* La boîte de dialogue sort du flux de la page et se place au-dessus du tableau. */
+.form-dialog { width: min(560px, calc(100vw - 32px)); max-width: none; max-height: min(88vh, 900px); margin: auto; padding: 0; overflow-y: auto; color: var(--ink); }
+.form-dialog::backdrop { background: rgba(24, 39, 59, .56); backdrop-filter: blur(3px); }
+.form-dialog[open] { animation: modal-in .18s ease-out both; }
+.form-dialog .panel-heading { position: sticky; top: 0; z-index: 1; background: #fff; }
+.dialog-close { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); cursor: pointer; font-size: 22px; line-height: 1; }
+.dialog-close:hover { background: var(--blue-pale); color: var(--blue-deep); }
+
+/* Tableau : le conteneur défile horizontalement si l'écran est trop étroit. */
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { height: 38px; padding: 0 12px; background: #fafcfb; color: #879491; font-size: 9px; white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 18px; }
+td { height: 48px; padding: 7px 12px; border-top: 1px solid #edf0ef; color: #435456; font-size: 11px; }
+tbody tr:hover { background: #fbfdfb; }
+.actions-heading { width: 76px; text-align: center; }
+.row-actions { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.row-actions form { display: inline-flex; }
+.icon-button { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid transparent; border-radius: 5px; background: transparent; cursor: pointer; font-size: 16px; }
+.edit-button { color: #427b68; }
+.delete-button { color: #c27068; font-size: 20px; }
+.icon-button:hover { border-color: var(--line); background: #f6f9f7; }
+.empty-state { height: 190px; text-align: center; }
+.empty-state > * { display: block; margin: 4px auto; }
+.empty-state strong { margin-top: 12px; color: #526365; font-size: 12px; }
+.empty-state span:last-child { color: var(--muted); font-size: 10px; }
+.empty-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #edf5ef; color: #6e9c80; font-size: 19px; }
+
+/* Champs du formulaire et boutons d'envoi. */
+.form-step { background: var(--rust-pale); color: var(--rust); }
+.data-form { display: grid; gap: 13px; padding: 17px 18px 18px; }
+.field { display: grid; gap: 6px; color: #506064; font-size: 10px; font-weight: 700; }
+.field b, .required-note b { color: #bf5e53; }
+.field input, .field select, .field textarea { width: 100%; min-height: 37px; padding: 8px 10px; border: 1px solid #e0e7e4; border-radius: 5px; outline: none; background: #fcfdfc; color: #314447; font-size: 11px; font-weight: 400; }
+.field textarea { min-height: 76px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(76, 128, 186, .14); }
+.required-note { margin: -1px 0 0; color: #899491; font-size: 9px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 3px; }
+.submit-button { min-height: 38px; padding: 0 12px; font-size: 10px; }
+.page-footer { display: flex; justify-content: space-between; padding: 23px 0 20px; color: #9aa6a3; font-size: 10px; }
+.page-footer b { padding: 0 4px; color: var(--rust); }
+
+/* Animation légère à l'ouverture des sections principales. */
+@keyframes rise {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-in {
+	from { opacity: 0; transform: translateY(8px) scale(.99); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Écrans moyens : resserre les marges et les colonnes. */
+@media (max-width: 1100px) {
+	.main-content { padding: 0 25px; }
+	.content-grid { gap: 11px; }
+	.panel-heading, .data-form { padding-right: 13px; padding-left: 13px; }
+	td, th { padding-right: 8px; padding-left: 8px; }
+}
+
+/* Tablette : empile le formulaire et le tableau en une colonne. */
+@media (max-width: 850px) {
+	.sidebar { width: 205px; }
+	.main-content { margin-left: 205px; padding: 0 19px; }
+	.content-grid { grid-template-columns: 1fr; }
+}
+
+/* Téléphone : la navigation devient une rangée en haut de l'écran. */
+@media (max-width: 600px) {
+	.sidebar { position: static; width: 100%; padding: 12px 15px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+	.brand { justify-content: center; padding: 0; }
+	.brand-logo { width: min(100%, 190px); }
+	.nav-caption, .sidebar-note { display: none; }
+	.main-nav { grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 13px; }
+	.nav-link { height: 39px; justify-content: center; gap: 6px; padding: 0 5px; font-size: 10px; }
+	.nav-icon { width: 23px; height: 23px; }
+	.nav-count { display: none; }
+	.main-content { margin: 0; padding: 0 14px; }
+	.topbar { min-height: 52px; }
+	.profile { font-size: 10px; }
+	.page-heading { align-items: flex-start; padding: 25px 0 18px; }
+	h1 { font-size: 24px; }
+	.subtitle { max-width: 225px; line-height: 1.5; }
+	.page-heading > .button { min-height: 36px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
+	.metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
+	.metric { min-height: 92px; padding: 13px; }
+	.metric-main { grid-column: span 2; }
+	.metric strong { font-size: 24px; }
+	.page-footer { gap: 12px; font-size: 9px; }
+	.page-footer span:last-child { text-align: right; }
+	.form-dialog { width: calc(100vw - 20px); max-height: 90vh; }
+	.form-dialog .panel-heading, .form-dialog .data-form { padding-right: 14px; padding-left: 14px; }
+}
+
+/* Respecte le réglage système des personnes qui préfèrent moins d'animations. */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		scroll-behavior: auto !important;
+		animation-duration: .01ms !important;
+		transition-duration: .01ms !important;
+	}
+}
+
